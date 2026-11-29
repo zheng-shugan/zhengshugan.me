@@ -12,28 +12,50 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --c-bg: #f1f0ea;
-  --c-text: var(--color-gray-800);
-  --c-text-dark: #000000;
-  --c-border: var(--color-gray-200);
-  --c-border-dark: var(--color-gray-300);
+  --c-bg: #f5f5f7;
+  --c-card: #ffffff;
+  --c-card-border: rgb(0 0 0 / 0.04);
+  --c-surface: #e8e8ed;
+  --c-surface-hover: #dcdce2;
+  --c-nav-bg: rgb(245 245 247 / 0.8);
+  --c-text: #1d1d1f;
+  --c-text-secondary: #6e6e73;
+  --c-text-tertiary: #86868b;
+  --c-text-dark: #1d1d1f;
+  --c-brand: #0066cc;
+  --c-brand-hover: #0071e3;
+  --c-border: #e2e2e7;
+  --c-border-dark: #d2d2d7;
+  --shadow-card: 0 2px 12px rgb(0 0 0 / 0.04);
+  --shadow-card-hover: 0 6px 24px rgb(0 0 0 / 0.07);
 }
 
 html.dark {
   --c-bg: var(--color-gray-700);
+  --c-card: rgb(255 255 255 / 0.05);
+  --c-card-border: rgb(255 255 255 / 0.08);
+  --c-surface: rgb(255 255 255 / 0.08);
+  --c-surface-hover: rgb(255 255 255 / 0.14);
+  --c-nav-bg: rgb(55 65 81 / 0.85);
   --c-text: var(--color-gray-200);
+  --c-text-secondary: rgb(229 231 235 / 0.8);
+  --c-text-tertiary: rgb(229 231 235 / 0.55);
   --c-text-dark: #ffffff;
+  --c-brand: #60a5fa;
+  --c-brand-hover: #93c5fd;
   --c-border: var(--color-gray-600);
   --c-border-dark: var(--color-gray-500);
+  --shadow-card: 0 2px 12px rgb(0 0 0 / 0.18);
+  --shadow-card-hover: 0 6px 24px rgb(0 0 0 / 0.26);
 }
 
 @theme {
   --font-sans: "Computer Modern Sans", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial,
     "Noto Sans", sans-serif;
   --font-ui: "DM Sans", sans-serif;
-  --shadow-nav: 0 1px 8px 0 rgba(27, 35, 47, 0.1);
-  --color-brand: #1772d0;
-  --color-softGray: #f1f0ea;
+  --shadow-nav: 0 1px 0 0 rgb(0 0 0 / 0.08);
+  --color-brand: #0066cc;
+  --color-softGray: #f5f5f7;
   --container-content: 90ch;
 }
 
@@ -71,13 +93,11 @@ html.dark {
 }
 
 @utility text-c-light {
-  color: var(--c-text);
-  opacity: 0.85;
+  color: var(--c-text-secondary);
 }
 
 @utility text-c-lighter {
-  color: var(--c-text);
-  opacity: 0.5;
+  color: var(--c-text-tertiary);
 }
 
 @utility text-c-dark {
@@ -90,11 +110,11 @@ html.dark {
 
 @layer components {
   .nav-item {
-    @apply hstack space-x-1 text-c-light hover:text-c-dark;
+    @apply hstack space-x-1 text-c-light hover:text-c-dark no-underline hover:no-underline transition-colors;
   }
 
   .btn {
-    @apply hstack space-x-1 rounded transition-colors no-underline text-sm text-c! bg-gray-100/90 dark:bg-gray-50/10 hover:bg-gray-500! hover:text-white! hover:no-underline!;
+    @apply hstack space-x-1 rounded-lg border border-c transition-colors no-underline text-sm text-c! bg-(--c-card) hover:bg-(--c-surface)! hover:text-c-dark! hover:no-underline!;
   }
 
   [class*="icon-["] {
@@ -114,11 +134,7 @@ html.dark {
   }
 
   html {
-    @apply bg-softGray;
-  }
-
-  html.dark {
-    @apply bg-gray-700;
+    @apply bg-c;
   }
 
   a {
@@ -134,8 +150,8 @@ html.dark {
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+    outline: 2px solid var(--c-brand-hover);
+    outline-offset: 3px;
   }
 
   button {
@@ -148,5 +164,5 @@ html.dark {
 }
 
 #nprogress .bar {
-  @apply fixed opacity-75 top-0 left-0 w-full h-0.5 z-50 bg-brand;
+  @apply fixed opacity-75 top-0 left-0 w-full h-0.5 z-50 bg-(--c-brand-hover);
 }

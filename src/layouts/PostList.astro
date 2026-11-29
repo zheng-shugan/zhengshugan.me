@@ -64,7 +64,7 @@ const sortedPostsByYear = getSortedPostsByYear(tag ? getPostsByTag(posts, tag) :
             <h3>{year}</h3>
             {sortedPostsByYear[year].map((item) => (
               <div class="font-normal my-1 mx-0.5 flex">
-                <div class="w-14 h-6 leading-6 opacity-50 text-sm mr-2">
+                <div class="w-14 h-6 leading-6 text-c-lighter text-sm mr-2">
                   {formatDate(getPostDate(item), false)}
                 </div>
                 <a

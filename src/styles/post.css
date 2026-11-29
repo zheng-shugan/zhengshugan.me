@@ -20,7 +20,7 @@ h2#toc {
 }
 
 h2#toc + ul {
-  @apply hidden fixed z-30 w-55 top-20 right-0 bottom-0 pl-0 pt-18 pr-5.5 overflow-y-auto text-[0.8em] text-right max-xl:top-0 max-xl:bg-c max-xl:border-l max-xl:border-c max-xl:shadow;
+  @apply hidden fixed z-30 w-55 top-20 right-0 bottom-0 pl-0 pt-18 pr-5.5 overflow-y-auto text-[0.8em] text-right max-xl:top-0 max-xl:bg-(--c-surface) max-xl:dark:bg-gray-700 max-xl:border-l max-xl:border-c max-xl:shadow;
 }
 
 .toc-open h2#toc + ul {

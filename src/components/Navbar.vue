@@ -1,7 +1,7 @@
 <template>
   <header
     ref="navbar"
-    class="z-40 w-full h-14 grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-c font-ui px-3 sm:px-4 md:px-5"
+    class="z-40 w-full h-14 grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-(--c-nav-bg) backdrop-blur-md backdrop-saturate-180 font-ui px-3 sm:px-4 md:px-5"
     :class="[
       isFixed && 'fixed -top-14 left-0 transition duration-300 border-b border-c',
       isVisible && 'translate-y-full shadow-nav',
@@ -9,7 +9,7 @@
     ]"
   >
     <a
-      class="justify-self-start font-bold text-c-light hover:text-c-dark whitespace-nowrap"
+      class="justify-self-start font-bold text-c-light hover:text-c-dark no-underline hover:no-underline whitespace-nowrap transition-colors"
       :href="homeHref"
     >
       <span class="text-lg">hi@zsg</span>
@@ -131,6 +131,7 @@ onMounted(() => {
 }
 
 nav span.active {
+  color: var(--c-text-dark);
   text-decoration-line: underline;
   text-decoration-style: wavy;
   text-underline-offset: 4px;

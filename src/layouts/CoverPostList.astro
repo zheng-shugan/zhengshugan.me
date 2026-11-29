@@ -67,7 +67,7 @@ const { tags, numPostsPerTag } = getTags(posts);
                       {post.data.title}
                     </a>
                   </h3>
-                  <time datetime={date} class="block text-sm opacity-50">
+                  <time datetime={date} class="block text-sm text-c-lighter">
                     {formatDate(date, false)}
                   </time>
                   {coverUrl && (
@@ -118,29 +118,44 @@ const { tags, numPostsPerTag } = getTags(posts);
 
 <style>
   .post-preview {
-    margin-bottom: 48px;
+    background-color: var(--c-card);
+    border: 1px solid var(--c-card-border);
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-card);
     min-width: 0;
     overflow-wrap: anywhere;
+    transition: box-shadow 0.2s ease;
+  }
+  .post-preview:hover {
+    box-shadow: var(--shadow-card-hover);
   }
   .post-preview .post-title {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
   }
   .post-preview .post-cover {
     display: block;
     width: 100%;
     max-width: 100%;
     height: auto;
-    margin: 24px 0 0;
+    margin: 20px 0 0;
+    border-radius: 12px;
   }
   .post-preview .post-cover[hidden] {
     display: none;
   }
   .post-preview .post-excerpt {
-    margin: 24px 0;
+    margin: 20px 0 16px;
   }
   .post-preview .read-more {
     display: inline-block;
-    margin-top: 16px;
+    margin-top: 12px;
+    color: var(--c-brand);
+    text-decoration-line: none;
+  }
+  .post-preview .read-more:hover {
+    color: var(--c-brand-hover);
     text-decoration-line: underline;
   }
   .post-excerpt + .read-more {
@@ -150,15 +165,22 @@ const { tags, numPostsPerTag } = getTags(posts);
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 12px;
+    margin-top: 14px;
     font-size: 0.875rem;
   }
   .post-tags a {
     max-width: 100%;
     overflow-wrap: anywhere;
-    opacity: 0.85;
+    color: var(--c-text-secondary);
   }
   .post-tags a:hover {
-    opacity: 1;
+    color: var(--c-text-dark);
+  }
+  @media (max-width: 640px) {
+    .post-preview {
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
   }
 </style>

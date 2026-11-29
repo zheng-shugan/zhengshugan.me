@@ -15,7 +15,7 @@
     <dialog
       id="blog-search"
       ref="dialog"
-      class="search-dialog bg-c text-c font-sans"
+      class="search-dialog text-c font-sans"
       :lang="locale"
       aria-labelledby="search-title"
       @close="onClose"
@@ -339,27 +339,33 @@ onBeforeUnmount(() => {
   justify-content: center;
 }
 .search-dialog {
+  --search-hover-bg: var(--c-bg);
   width: min(42rem, calc(100% - 2rem));
   max-height: calc(100vh - 4rem);
   max-height: calc(100dvh - 4rem);
   margin: 2rem auto auto;
   padding: 0;
+  background-color: var(--c-card);
   border: 1px solid var(--c-border);
   border-radius: 1rem;
-  box-shadow: 0 20px 80px rgb(0 0 0 / 20%);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 12%);
   overflow: hidden;
   text-align: left;
   color-scheme: light;
 }
 :global(html.dark .search-dialog) {
+  --search-hover-bg: var(--c-surface);
+  background-color: var(--c-bg);
   color-scheme: dark;
+  box-shadow: 0 20px 80px rgb(0 0 0 / 35%);
 }
 .search-dialog[open] {
   display: flex;
   flex-direction: column;
 }
 .search-dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+  background: rgb(0 0 0 / 32%);
+  backdrop-filter: blur(4px);
 }
 .search-header {
   display: flex;
@@ -380,7 +386,7 @@ onBeforeUnmount(() => {
 .search-footer,
 .search-status {
   font-size: 0.875rem;
-  opacity: 0.7;
+  color: var(--c-text-secondary);
 }
 .search-header p {
   margin: 0.25rem 0 0;
@@ -407,12 +413,15 @@ onBeforeUnmount(() => {
   padding: 0.75rem;
   font: inherit;
   font-size: 16px;
-  background: transparent;
+  background: var(--c-bg);
   border: 1px solid var(--c-border-dark);
   border-radius: 0.5rem;
 }
+:global(html.dark .search-form input) {
+  background: var(--c-surface);
+}
 .search-form input:focus-visible {
-  outline: 2px solid #1772d0;
+  outline: 2px solid var(--c-brand-hover);
   outline-offset: 2px;
 }
 .search-content {
@@ -457,8 +466,12 @@ onBeforeUnmount(() => {
 }
 .search-excerpt mark {
   color: inherit;
+  background: rgb(0 113 227 / 14%);
+  border-radius: 0.2rem;
+  padding: 0 0.1rem;
+}
+:global(html.dark .search-excerpt mark) {
   background: rgb(234 179 8 / 25%);
-  border-radius: 0.15rem;
 }
 .search-action {
   padding: 0.625rem 1rem;
@@ -487,13 +500,13 @@ button {
 }
 button:active,
 .search-result:active {
-  background: rgb(127 127 127 / 15%);
+  background: var(--c-surface);
 }
 @media (hover: hover) and (pointer: fine) {
   .search-close:hover,
   .search-action:hover,
   .search-result:hover {
-    background: rgb(127 127 127 / 10%);
+    background: var(--search-hover-bg);
   }
 }
 @media (max-width: 640px) {

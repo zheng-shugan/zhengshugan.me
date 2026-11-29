@@ -66,7 +66,7 @@ const editText = t("post.editOnGithub");
   >
     <h1 class="text-4xl font-bold leading-12 my-0" data-pagefind-meta="title">{title}</h1>
 
-    <p class="opacity-50 mt-2 mb-8">
+    <p class="text-c-lighter mt-2 mb-8">
       <span data-pagefind-ignore>
         {formatDate(getPostDate(post))} · {
           t("post.readingTime", { minutes: readingTime(post.body).minutes })
@@ -79,7 +79,10 @@ const editText = t("post.editOnGithub");
             <span class="icon-[uil--tag-alt] text-sm" />
             {tags.map((tag, i) => (
               <span>
-                <a href={tagURL + slugifyTag(tag)} class="text-c! hover:underline">
+                <a
+                  href={tagURL + slugifyTag(tag)}
+                  class="text-c-light! hover:text-c-dark! hover:underline"
+                >
                   {tag}
                 </a>
                 {i !== tags.length - 1 && <span class="-ml-1.5">, </span>}
