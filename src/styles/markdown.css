@@ -4,7 +4,7 @@
 
 .prose ul,
 .prose li p {
-  @apply !m-0;
+  @apply m-0!;
 }
 
 .prose a {
@@ -30,6 +30,10 @@
 
 .prose hr {
   border-top: 1px solid #e5e7eb; /* border-c */
+}
+
+html.dark .prose {
+  --tw-prose-invert-bullets: var(--color-gray-400);
 }
 
 html.dark .prose hr {
@@ -94,7 +98,7 @@ html:not(.dark) .prose .shiki-dark {
 }
 
 .prose .shiki {
-  @apply !bg-transparent p-4 m-0 leading-6 text-[0.925em];
+  @apply bg-transparent! p-4 m-0 leading-6 text-[0.925em];
 }
 
 .prose .shiki code {
@@ -161,11 +165,11 @@ html:not(.dark) .prose .shiki-dark {
 }
 
 .prose .pub-block {
-  @apply flex py-3 space-x-5 lt-sm:space-x-0 border-t border-c-dark;
+  @apply flex py-3 space-x-5 max-sm:space-x-0 border-t border-c-dark;
 }
 
 .prose .pub-block .pub-images {
-  @apply w-1/4 flex-center p-1 rounded lt-sm:hidden;
+  @apply w-1/4 flex-center p-1 rounded max-sm:hidden;
 }
 
 .prose .pub-block .pub-images:not(.no-image) {
@@ -191,7 +195,7 @@ html:not(.dark) .prose .shiki-dark {
 /** Medium Zoom **/
 
 .medium-zoom-overlay {
-  @apply z-100 !bg-c;
+  @apply z-100 bg-c!;
 }
 
 .medium-zoom-overlay ~ img {

@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config";
-import unocss from "unocss/astro";
+import tailwindcss from "@tailwindcss/vite";
 import vue from "@astrojs/vue";
 import remarkToc from "remark-toc";
 import sitemap from "@astrojs/sitemap";
@@ -12,7 +12,6 @@ import { devSearch } from "./src/integrations/search";
 export default defineConfig({
   site: "https://zxh.io/",
   integrations: [
-    unocss(),
     vue(),
     autoimport({
       imports: ["vue", "@vueuse/head", "@vueuse/core"],
@@ -28,7 +27,7 @@ export default defineConfig({
     devSearch()
   ],
   vite: {
-    plugins: [serveAttachments()]
+    plugins: [tailwindcss(), serveAttachments()]
   },
   markdown: {
     remarkPlugins: [[remarkToc, { maxDepth: 3 }], ignoreSearchToc],

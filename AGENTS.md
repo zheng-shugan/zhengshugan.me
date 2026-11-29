@@ -24,14 +24,14 @@ Frontmatter schema (`src/content/_schemas.ts`): `title` (required), `date` (opti
 
 ## Styling
 
-UnoCSS (atomic CSS). Key shortcuts defined in `unocss.config.ts`:
+Tailwind CSS v4 (`@tailwindcss/vite`, `@tailwindcss/typography`, `@iconify/tailwind4`), configured CSS-first in `src/styles/main.css`:
 
-- `flex-center`, `hstack`, `vstack` — layout helpers
-- `text-c`, `bg-c`, `border-c` — theme-aware colors (light/dark)
-- `btn`, `nav-item` — component patterns
-- `prose`, `prose-lg` — typography
+- `flex-center`, `hstack`, `vstack` — layout helpers (`@utility`)
+- `text-c`, `bg-c`, `border-c` — theme-aware colors (light/dark via CSS custom properties)
+- `btn`, `nav-item` — component patterns (`@layer components`)
+- `prose`, `prose-lg`, `dark:prose-invert` — typography
 
-Dark mode: VueUse `useDark()` / `useToggle()` from `src/composables/dark.ts`. Toggled via `class="dark"` on `<html>`.
+Dark mode: VueUse `useDark()` / `useToggle()` from `src/composables/dark.ts`. Toggled via `class="dark"` on `<html>` and `@custom-variant dark (&:where(.dark, .dark *));`.
 
 ## Auto-imports
 
@@ -60,6 +60,6 @@ GitHub Actions (`/.github/workflows/deploy.yaml`) builds on push to `main` and d
 ## Key files
 
 - `src/config.ts` — site metadata, Giscus config
-- `astro.config.ts` — integrations, markdown plugins, shiki theme
-- `unocss.config.ts` — theme, shortcuts, presets
+- `astro.config.ts` — integrations, Tailwind Vite plugin, markdown plugins, shiki theme
+- `src/styles/main.css` — Tailwind CSS v4 entry, `@theme`, custom utilities & components
 - `src/content/_schemas.ts` — blog frontmatter validation

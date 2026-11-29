@@ -50,15 +50,15 @@ const editText = THEME.editLink.text;
   <ToggleToc client:only slot="navbar" />
 
   <div
-    class="prose prose-lg mx-auto pt-6 pb-16"
+    class="prose prose-lg dark:prose-invert mx-auto pt-6 pb-16"
     data-pagefind-body={post.id === "index.md" ? undefined : ""}
     data-language={lang}
     data-date={getPostDate(post)}
     data-pagefind-meta="language[data-language], date[data-date]"
   >
-    <h1 text-4xl font-bold leading-12 my-0 data-pagefind-meta="title">{title}</h1>
+    <h1 class="text-4xl font-bold leading-12 my-0" data-pagefind-meta="title">{title}</h1>
 
-    <p opacity-50 mt-2 mb-8>
+    <p class="opacity-50 mt-2 mb-8">
       <span data-pagefind-ignore>
         {formatDate(getPostDate(post))} · {readingTime(post.body).minutes} min
       </span>
@@ -66,10 +66,10 @@ const editText = THEME.editLink.text;
         tags?.length && (
           <span>
             ·
-            <span i-uil:tag-alt text-sm />
+            <span class="icon-[uil--tag-alt] text-sm" />
             {tags.map((tag, i) => (
               <span>
-                <a href={tagURL + slugifyTag(tag)} class="!text-c hover:underline">
+                <a href={tagURL + slugifyTag(tag)} class="text-c! hover:underline">
                   {tag}
                 </a>
                 {i !== tags.length - 1 && <span class="-ml-1.5">, </span>}
@@ -85,7 +85,7 @@ const editText = THEME.editLink.text;
     </div>
   </div>
 
-  <div prose-lg mx-auto>
+  <div class="prose-lg mx-auto">
     <div class="grid md:grid-cols-2 pb-3 text-[0.95em]">
       <a
         href={editURL}
@@ -94,7 +94,7 @@ const editText = THEME.editLink.text;
         rel="noopener noreferrer"
         class="hover:underline text-c-active"
       >
-        <span class="i-tabler:edit w-4.5 h-4.5 align-text-top"></span>
+        <span class="icon-[tabler--edit] w-4.5 h-4.5 align-text-top"></span>
         {editText}
       </a>
     </div>

@@ -18,7 +18,7 @@ const { name, subname, avatar, socials } = Astro.props.frontmatter;
 ---
 
 <Layout title={`About - ${SITE.title}`} activePage="about">
-  <div class="about prose prose-lg m-auto">
+  <div class="about prose prose-lg dark:prose-invert m-auto">
     <div class="flex items-end justify-between">
       <div>
         <h1>
@@ -29,10 +29,7 @@ const { name, subname, avatar, socials } = Astro.props.frontmatter;
       </div>
       {
         avatar && (
-          <div
-            class="p-1 mb-1 border border-c rounded-md lt-md:hidden"
-            shadow="[inset_0_0_10px_#000000] slate-200 dark:slate-800"
-          >
+          <div class="p-1 mb-1 border border-c rounded-md max-md:hidden shadow-[inset_0_0_10px_#000000] shadow-slate-200 dark:shadow-slate-800">
             <FlipImage className="w-24 h-24" src={avatar} alt="avatar" />
           </div>
         )

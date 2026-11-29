@@ -8,7 +8,7 @@
     aria-controls="blog-search"
     @click="openSearch"
   >
-    <span i-carbon:search aria-hidden="true" />
+    <span class="icon-[carbon--search]" aria-hidden="true" />
   </button>
 
   <Teleport to="body">
@@ -34,7 +34,7 @@
           aria-label="关闭搜索"
           @click="closeSearch"
         >
-          <span i-carbon:close aria-hidden="true" />
+          <span class="icon-[carbon--close]" aria-hidden="true" />
         </button>
       </header>
 
@@ -324,8 +324,7 @@ onBeforeUnmount(() => {
   max-height: calc(100dvh - 4rem);
   margin: 2rem auto auto;
   padding: 0;
-  border: 1px solid;
-  @apply border-c;
+  border: 1px solid var(--c-border);
   border-radius: 1rem;
   box-shadow: 0 20px 80px rgb(0 0 0 / 20%);
   overflow: hidden;
@@ -389,8 +388,7 @@ onBeforeUnmount(() => {
   font: inherit;
   font-size: 16px;
   background: transparent;
-  border: 1px solid;
-  @apply border-c-dark;
+  border: 1px solid var(--c-border-dark);
   border-radius: 0.5rem;
 }
 .search-form input:focus-visible {

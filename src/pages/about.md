@@ -4,9 +4,9 @@ name: Shugan Zheng
 subname: 郑书淦
 avatar: /img/avatar.PNG
 socials:
-  - icon: "i-ion:mail-outline"
+  - icon: "icon-[ion--mail-outline]"
     link: "zhengshugan@foxmail.com"
-  - icon: i-eva:github-outline
+  - icon: icon-[eva--github-outline]
     link: https://github.com/zheng-shugan
 ---
 

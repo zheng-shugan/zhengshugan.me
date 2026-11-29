@@ -1,37 +1,146 @@
+@import "tailwindcss";
 @import "./markdown.css";
 @import "./about.css";
 @import "./post.css";
 @import "./fonts.css";
 
-html,
-body,
-#app {
-  @apply h-full m-0 p-0;
+@plugin "@tailwindcss/typography";
+@plugin "@iconify/tailwind4" {
+  scale: 1.2;
 }
 
-html {
-    @apply bg-softGray;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-bg: #f1f0ea;
+  --c-text: var(--color-gray-800);
+  --c-text-dark: #000000;
+  --c-border: var(--color-gray-200);
+  --c-border-dark: var(--color-gray-300);
 }
 
 html.dark {
-  @apply bg-gray-700;
+  --c-bg: var(--color-gray-700);
+  --c-text: var(--color-gray-200);
+  --c-text-dark: #ffffff;
+  --c-border: var(--color-gray-600);
+  --c-border-dark: var(--color-gray-500);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
+@theme {
+  --font-sans: "Computer Modern Sans", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+  --font-ui: "DM Sans", sans-serif;
+  --shadow-nav: 0 1px 8px 0 rgba(27, 35, 47, 0.1);
+  --color-brand: #1772d0;
+  --color-softGray: #f1f0ea;
+  --container-content: 90ch;
 }
 
-a:hover {
-  text-decoration-line: underline;
+@utility flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+@utility hstack {
+  display: flex;
+  align-items: center;
+}
+
+@utility vstack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@utility border-c {
+  border-color: var(--c-border);
+}
+
+@utility border-c-dark {
+  border-color: var(--c-border-dark);
+}
+
+@utility bg-c {
+  background-color: var(--c-bg);
+}
+
+@utility text-c {
+  color: var(--c-text);
+}
+
+@utility text-c-light {
+  color: var(--c-text);
+  opacity: 0.85;
+}
+
+@utility text-c-lighter {
+  color: var(--c-text);
+  opacity: 0.5;
+}
+
+@utility text-c-dark {
+  color: var(--c-text-dark);
+}
+
+@utility text-c-active {
+  color: var(--c-text);
+}
+
+@layer components {
+  .nav-item {
+    @apply hstack space-x-1 text-c-light hover:text-c-dark;
+  }
+
+  .btn {
+    @apply hstack space-x-1 rounded transition-colors no-underline text-sm text-c! bg-gray-100/90 dark:bg-gray-50/10 hover:bg-gray-500! hover:text-white! hover:no-underline!;
+  }
+
+  [class*="icon-["] {
+    vertical-align: sub;
+  }
+}
+
+.prose-lg {
+  max-width: var(--container-content);
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    @apply h-full m-0 p-0;
+  }
+
+  html {
+    @apply bg-softGray;
+  }
+
+  html.dark {
+    @apply bg-gray-700;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  a:hover {
+    text-decoration-line: underline;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
 
 #nprogress {

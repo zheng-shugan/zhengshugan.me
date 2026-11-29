@@ -30,21 +30,21 @@ const sortedPostsByYear = getSortedPostsByYear(tag ? getPostsByTag(posts, tag) :
 ---
 
 <Layout title={`${title} - ${SITE.title}`} activePage={"posts"} lang={lang}>
-  <div class="prose prose-lg m-auto">
+  <div class="prose prose-lg dark:prose-invert m-auto">
     <h1>{title} <ToggleLang /></h1>
 
     <!-- tag list -->
-    <span class="mr-1.5">
-      <span class="i-uil:tag-alt -mr-0.5 text-sm text-c-light"></span>
-      <a href={allURL} class="-mr-0.5 !text-c-light">all</a>
+    <span class="inline-block whitespace-nowrap mr-1.5">
+      <span class="icon-[uil--tag-alt] -mr-0.5 text-sm text-c-light"></span>
+      <a href={allURL} class="-mr-0.5 text-c-light!">all</a>
       <sup>{numPostsPerTag["all"]}</sup>
     </span>
 
     {
       tags.map((tag) => (
-        <span class="mr-1.5">
-          <span class="i-uil:tag-alt -mr-0.5 text-sm text-c-light" />
-          <a href={tagURL + slugifyTag(tag)} class="-mr-0.5 !text-c-light">
+        <span class="inline-block whitespace-nowrap mr-1.5">
+          <span class="icon-[uil--tag-alt] -mr-0.5 text-sm text-c-light" />
+          <a href={tagURL + slugifyTag(tag)} class="-mr-0.5 text-c-light!">
             {tag}
           </a>
           <sup>{numPostsPerTag[tag]}</sup>
@@ -65,7 +65,7 @@ const sortedPostsByYear = getSortedPostsByYear(tag ? getPostsByTag(posts, tag) :
                   {formatDate(getPostDate(item), false)}
                 </div>
                 <a
-                  class="flex-1 !text-c"
+                  class="flex-1 text-c!"
                   href={`/posts/${lang === "zh" ? "zh/" : ""}${getPostUrlSlug(item)}`}
                 >
                   {item.data.title}

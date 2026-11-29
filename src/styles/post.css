@@ -1,5 +1,5 @@
 .post a.header-anchor {
-  @apply float-left ml-[-1.3em] text-[0.75em] opacity-0 text-c no-underline lt-sm:hidden;
+  @apply float-left ml-[-1.3em] text-[0.75em] opacity-0 text-c no-underline max-sm:hidden;
 }
 
 .post h2:hover .header-anchor,
@@ -20,7 +20,7 @@ h2#toc {
 }
 
 h2#toc + ul {
-  @apply hidden fixed z-30 w-55 top-20 right-0 bottom-0 pl-0 pt-18 pr-5.5 overflow-y-auto text-[0.8em] text-right lt-xl:(top-0 bg-softGray border-l border-c shadow);
+  @apply hidden fixed z-30 w-55 top-20 right-0 bottom-0 pl-0 pt-18 pr-5.5 overflow-y-auto text-[0.8em] text-right max-xl:top-0 max-xl:bg-c max-xl:border-l max-xl:border-c max-xl:shadow;
 }
 
 .toc-open h2#toc + ul {

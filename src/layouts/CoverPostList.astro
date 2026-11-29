@@ -24,13 +24,13 @@ const { tags, numPostsPerTag } = getTags(posts);
 ---
 
 <Layout title={`博客 - ${SITE.title}`} activePage={activePage} lang="zh">
-  <div class="prose prose-lg m-auto">
+  <div class="prose prose-lg dark:prose-invert m-auto">
     <h1>博客</h1>
     <div class="mt-4">
       {
         tags.map((tag) => (
-          <span class="mr-1.5">
-            <a href={`/posts/zh/tags/${slugifyTag(tag)}`} class="!text-c-light">
+          <span class="inline-block whitespace-nowrap mr-1.5">
+            <a href={`/posts/zh/tags/${slugifyTag(tag)}`} class="text-c-light!">
               {tag}
             </a>
             <sup>{numPostsPerTag[tag]}</sup>
@@ -52,7 +52,7 @@ const { tags, numPostsPerTag } = getTags(posts);
               return (
                 <article class="post-preview">
                   <h3 class="post-title">
-                    <a class="!text-c !font-bold" href={href}>
+                    <a class="text-c! font-bold!" href={href}>
                       {post.data.title}
                     </a>
                   </h3>

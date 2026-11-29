@@ -1,7 +1,7 @@
 <template>
   <button v-if="isToc" class="nav-item ml-4" title="Toggle toc" @click="toggleToc">
-    <div v-if="isTocOpen" i-ri:menu-3-line />
-    <div v-else i-ri:menu-fold-line />
+    <div v-if="isTocOpen" class="icon-[ri--menu-3-line]" />
+    <div v-else class="icon-[ri--menu-fold-line]" />
   </button>
 </template>
 

@@ -1,57 +1,62 @@
 <template>
   <header
     ref="navbar"
-    class="z-40 w-full h-14 hstack justify-between bg-c font-ui"
-    p="x-4 md:x-5"
+    class="z-40 w-full h-14 hstack justify-between bg-c font-ui px-4 md:px-5"
     :class="[
       isFixed && 'fixed -top-14 left-0 transition duration-300 border-b border-c',
       isVisible && 'translate-y-full shadow-nav',
       !isFixed && !isVisible && 'absolute top-0 left-0'
     ]"
   >
-    <a class="font-bold" un-text="c-light hover:c-dark" href="/">
-      <span text="lg">hi@zsg</span>
-      <div i-fa6-solid:angle-right class="prompt inline-block" />
+    <a class="font-bold text-c-light hover:text-c-dark" href="/">
+      <span class="text-lg">hi@zsg</span>
+      <div class="icon-[fa6-solid--angle-right] prompt inline-block" />
       <span class="blink">_</span>
     </a>
 
-    <nav hstack class="gap-1.5 sm:gap-4">
-      <a nav-item href="/" title="Home">
-        <div i-carbon:home md:hidden />
-        <span class="lt-md:hidden" :class="[activePage === 'home' && 'active']">
+    <nav class="hstack gap-1.5 sm:gap-4">
+      <a class="nav-item" href="/" title="Home">
+        <div class="icon-[carbon--home] md:hidden" />
+        <span class="max-md:hidden" :class="[activePage === 'home' && 'active']">
           Home
         </span>
       </a>
 
-      <a nav-item href="/projects" title="Projects">
-        <div i-ph:rocket-launch-duotone md:hidden />
-        <span class="lt-md:hidden" :class="[activePage === 'projects' && 'active']">
+      <a class="nav-item" href="/projects" title="Projects">
+        <div class="icon-[ph--rocket-launch-duotone] md:hidden" />
+        <span class="max-md:hidden" :class="[activePage === 'projects' && 'active']">
           Projects
         </span>
       </a>
 
-      <a nav-item href="/blog" title="Blog">
-        <div i-majesticons:pencil-line md:hidden />
-        <span class="lt-md:hidden" :class="[activePage === 'posts' && 'active']">
+      <a class="nav-item" href="/blog" title="Blog">
+        <div class="icon-[majesticons--pencil-line] md:hidden" />
+        <span class="max-md:hidden" :class="[activePage === 'posts' && 'active']">
           Blog
         </span>
       </a>
 
-      <a nav-item href="/about" title="About">
-        <div i-carbon:user md:hidden />
-        <span class="lt-md:hidden" :class="[activePage === 'about' && 'active']">
+      <a class="nav-item" href="/about" title="About">
+        <div class="icon-[carbon--user] md:hidden" />
+        <span class="max-md:hidden" :class="[activePage === 'about' && 'active']">
           About
         </span>
       </a>
 
-      <a nav-item href="/rss.xml" title="RSS" target="_blank" rel="noopener noreferrer">
-        <div i-jam:rss-feed />
+      <a
+        class="nav-item"
+        href="/rss.xml"
+        title="RSS"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="icon-[jam--rss-feed]" />
       </a>
 
       <Search />
 
-      <button nav-item title="Toggle dark" @click="toggleDark()">
-        <div i="carbon-sun dark:carbon-moon" />
+      <button class="nav-item" title="Toggle dark" @click="toggleDark()">
+        <div class="icon-[carbon--sun] dark:icon-[carbon--moon]" />
       </button>
 
       <slot />
@@ -108,6 +113,8 @@ onMounted(() => {
 }
 
 nav span.active {
-  @apply underline decoration-wavy decoration underline-offset-4;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-underline-offset: 4px;
 }
 </style>

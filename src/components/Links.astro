@@ -18,7 +18,7 @@ const { socials } = Astro.props;
         target="_blank"
         rel="noopener noreferrer"
       >
-        <div class={item.icon} w-5 h-5 />
+        <div class={`${item.icon} w-5 h-5`} />
         {item.name && <div>{item.name}</div>}
       </a>
     ))
