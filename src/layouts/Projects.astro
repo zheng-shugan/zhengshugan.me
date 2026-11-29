@@ -1,5 +1,6 @@
 ---
 import { SITE } from "@config";
+import { normalizeLocale, useTranslations } from "@i18n/utils";
 import type { ProjectItem } from "@types";
 import Project from "@components/Project.vue";
 import Layout from "./Layout.astro";
@@ -7,13 +8,20 @@ import Layout from "./Layout.astro";
 export interface Props {
   frontmatter: {
     projects: Record<string, ProjectItem[]>;
+    lang?: string;
   };
 }
 
-const { projects } = Astro.props.frontmatter;
+const { projects, lang } = Astro.props.frontmatter;
+const locale = normalizeLocale(lang ?? Astro.currentLocale);
+const t = useTranslations(locale);
 ---
 
-<Layout title={`Projects - ${SITE.title}`} activePage="projects">
+<Layout
+  title={`${t("projects.title")} - ${SITE.title}`}
+  activePage="projects"
+  lang={locale}
+>
   <div class="prose prose-lg dark:prose-invert m-auto">
     <slot />
     <!-- {

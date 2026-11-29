@@ -2,6 +2,7 @@
 import Navbar from "@components/Navbar.vue";
 import Footer from "@components/Footer.astro";
 import { SITE } from "@config";
+import { normalizeLocale } from "@i18n/utils";
 import "@styles/main.css";
 
 export interface Props {
@@ -17,14 +18,15 @@ const {
   author = SITE.author,
   description = SITE.desc,
   activePage,
-  lang = "en"
+  lang
 } = Astro.props;
 
+const resolvedLang = normalizeLocale(lang ?? Astro.currentLocale);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!DOCTYPE html>
-<html lang={lang}>
+<html lang={resolvedLang}>
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -74,7 +76,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   <body class="font-sans">
     <main class="flex flex-col min-h-full text-c px-4 pt-24 pb-6">
-      <Navbar client:only activePage={activePage}>
+      <Navbar client:only activePage={activePage} lang={resolvedLang}>
         <slot name="navbar" />
       </Navbar>
       <div class="flex-1 mb-6">

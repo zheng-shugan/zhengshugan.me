@@ -11,6 +11,19 @@ import { devSearch } from "./src/integrations/search";
 // https://astro.build/config
 export default defineConfig({
   site: "https://zxh.io/",
+  i18n: {
+    defaultLocale: "zh",
+    locales: ["zh", "en"],
+    routing: {
+      prefixDefaultLocale: true,
+      redirectToDefaultLocale: true
+    }
+  },
+  redirects: {
+    "/blog": "/zh/blog",
+    "/about": "/zh/about",
+    "/projects": "/zh/projects"
+  },
   integrations: [
     vue(),
     autoimport({

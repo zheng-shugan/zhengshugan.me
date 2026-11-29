@@ -2,8 +2,8 @@
   <button
     type="button"
     class="nav-item search-trigger"
-    title="搜索文章（⌘/Ctrl+K）"
-    aria-label="搜索文章"
+    :title="t('search.triggerTitle')"
+    :aria-label="t('search.triggerAria')"
     aria-haspopup="dialog"
     aria-controls="blog-search"
     @click="openSearch"
@@ -16,7 +16,7 @@
       id="blog-search"
       ref="dialog"
       class="search-dialog bg-c text-c font-sans"
-      lang="zh"
+      :lang="locale"
       aria-labelledby="search-title"
       @close="onClose"
       @click="onBackdropClick"
@@ -25,13 +25,13 @@
     >
       <header class="search-header border-c">
         <div>
-          <h2 id="search-title">搜索文章</h2>
-          <p>在中英文博客中查找标题、标签和正文</p>
+          <h2 id="search-title">{{ t("search.title") }}</h2>
+          <p>{{ t("search.subtitle") }}</p>
         </div>
         <button
           type="button"
           class="search-close"
-          aria-label="关闭搜索"
+          :aria-label="t('search.closeAria')"
           @click="closeSearch"
         >
           <span class="icon-[carbon--close]" aria-hidden="true" />
@@ -39,13 +39,15 @@
       </header>
 
       <form class="search-form" role="search" @submit.prevent="retry">
-        <label class="search-label" for="blog-search-input">关键词</label>
+        <label class="search-label" for="blog-search-input">
+          {{ t("search.keywordLabel") }}
+        </label>
         <input
           id="blog-search-input"
           ref="input"
           v-model="query"
           type="search"
-          placeholder="搜索文章…"
+          :placeholder="t('search.placeholder')"
           autocomplete="off"
           enterkeyhint="search"
           aria-describedby="search-status"
@@ -59,9 +61,9 @@
           {{ status }}
         </p>
         <div v-if="failed" class="search-error">
-          <p v-if="isDev">开发搜索索引生成失败，请查看终端日志，修复后重试。</p>
+          <p v-if="isDev">{{ t("search.devError") }}</p>
           <button type="button" class="search-action border-c" @click="retry">
-            重试
+            {{ t("search.retry") }}
           </button>
         </div>
         <ol v-if="results.length" class="search-results">
@@ -69,7 +71,11 @@
             <a :href="result.url" class="search-result">
               <h3>{{ result.meta.title }}</h3>
               <p class="search-meta">
-                {{ result.meta.language === "zh" ? "中文" : "English" }}
+                {{
+                  result.meta.language === "zh"
+                    ? t("search.langZh")
+                    : t("search.langEn")
+                }}
                 <span aria-hidden="true"> · </span>
                 <time :datetime="result.meta.date">{{ result.meta.date }}</time>
               </p>
@@ -89,11 +95,11 @@
           :disabled="loading"
           @click="loadMore()"
         >
-          {{ loading ? "加载中…" : "加载更多" }}
+          {{ loading ? t("search.loadingMore") : t("search.loadMore") }}
         </button>
       </div>
       <footer class="search-footer border-c">
-        按 Esc 关闭 · Tab 切换结果 · Enter 打开文章
+        {{ t("search.footerHint") }}
       </footer>
     </dialog>
   </Teleport>
@@ -101,6 +107,17 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { normalizeLocale, useTranslations } from "@i18n/utils";
+import type { UiKey } from "@i18n/ui";
+
+const props = defineProps<{
+  lang?: string;
+}>();
+
+const locale = computed(() => normalizeLocale(props.lang));
+const translator = computed(() => useTranslations(locale.value));
+const t = (key: UiKey, params?: Record<string, string | number>) =>
+  translator.value(key, params);
 
 interface SearchData {
   url: string;
@@ -137,11 +154,14 @@ let previousOverflow = "";
 let scrollLocked = false;
 
 const status = computed(() => {
-  if (failed.value) return "搜索加载失败，请检查网络后重试。";
-  if (loading.value) return "正在搜索…";
-  if (!query.value.trim()) return "输入关键词，查找你想读的文章。";
-  if (!matches.value.length) return "没有找到相关文章，试试其他关键词。";
-  return `找到 ${matches.value.length} 篇文章，已显示 ${results.value.length} 篇。`;
+  if (failed.value) return t("search.statusFailed");
+  if (loading.value) return t("search.statusLoading");
+  if (!query.value.trim()) return t("search.statusIdle");
+  if (!matches.value.length) return t("search.statusEmpty");
+  return t("search.statusResults", {
+    total: matches.value.length,
+    shown: results.value.length
+  });
 });
 
 async function getEngine() {

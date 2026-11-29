@@ -1,4 +1,25 @@
+---
+import { normalizeLocale } from "@i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const locale = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+---
+
 <span class="text-c-lighter text-2xl">
-  <a class="font-bold text-c-lighter opacity-100" href="/posts">EN</a> /
-  <a class="font-bold text-c-lighter opacity-100" href="/posts/zh">中文</a>
+  <a
+    class:list={["font-bold opacity-100", locale === "en" ? "text-c!" : "text-c-lighter"]}
+    href="/en/blog"
+  >
+    EN
+  </a>
+  /
+  <a
+    class:list={["font-bold opacity-100", locale === "zh" ? "text-c!" : "text-c-lighter"]}
+    href="/zh/blog"
+  >
+    中文
+  </a>
 </span>

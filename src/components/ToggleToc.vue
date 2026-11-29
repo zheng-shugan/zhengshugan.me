@@ -1,11 +1,18 @@
 <template>
-  <button v-if="isToc" class="nav-item ml-4" title="Toggle toc" @click="toggleToc">
+  <button v-if="isToc" class="nav-item" :title="t('nav.toggleToc')" @click="toggleToc">
     <div v-if="isTocOpen" class="icon-[ri--menu-3-line]" />
     <div v-else class="icon-[ri--menu-fold-line]" />
   </button>
 </template>
 
 <script setup lang="ts">
+import { useTranslations } from "@i18n/utils";
+
+const props = defineProps<{
+  lang?: string;
+}>();
+
+const t = useTranslations(props.lang);
 const { width } = useWindowSize();
 const isTocOpen = ref(width.value > 1200);
 const isToc = ref(false);

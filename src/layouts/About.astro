@@ -1,5 +1,6 @@
 ---
 import { SITE } from "@config";
+import { normalizeLocale, useTranslations } from "@i18n/utils";
 import type { SocialItem } from "@types";
 import FlipImage from "@components/FlipImage.astro";
 import Links from "@components/Links.astro";
@@ -11,13 +12,16 @@ export interface Props {
     subname?: string;
     avatar?: string;
     socials: SocialItem[];
+    lang?: string;
   };
 }
 
-const { name, subname, avatar, socials } = Astro.props.frontmatter;
+const { name, subname, avatar, socials, lang } = Astro.props.frontmatter;
+const locale = normalizeLocale(lang ?? Astro.currentLocale);
+const t = useTranslations(locale);
 ---
 
-<Layout title={`About - ${SITE.title}`} activePage="about">
+<Layout title={`${t("about.title")} - ${SITE.title}`} activePage="about" lang={locale}>
   <div class="about prose prose-lg dark:prose-invert m-auto">
     <div class="flex items-end justify-between">
       <div>

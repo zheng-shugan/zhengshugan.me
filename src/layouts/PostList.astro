@@ -1,5 +1,6 @@
 ---
 import { SITE } from "@config";
+import { getLocalizedPath, normalizeLocale, useTranslations } from "@i18n/utils";
 import Layout from "@layouts/Layout.astro";
 import ToggleLang from "@components/ToggleLang.astro";
 import {
@@ -19,24 +20,26 @@ export interface Props {
 }
 
 const { lang, tag } = Astro.props;
+const locale = normalizeLocale(lang);
+const t = useTranslations(locale);
 
-const title = lang === "en" ? "Blog" : "博客";
-const tagURL = `/posts/${lang === "en" ? "" : lang + "/"}tags/`;
-const allURL = `/posts/${lang === "en" ? "" : lang + "/"}`;
+const title = t("blog.title");
+const tagURL = `/posts/${locale === "en" ? "" : locale + "/"}tags/`;
+const allURL = getLocalizedPath(locale, "blog");
 
-const posts = await getPosts(lang);
+const posts = (await getPosts(locale)).filter((post) => post.id !== "index.md");
 const { tags, numPostsPerTag } = getTags(posts);
 const sortedPostsByYear = getSortedPostsByYear(tag ? getPostsByTag(posts, tag) : posts);
 ---
 
-<Layout title={`${title} - ${SITE.title}`} activePage={"posts"} lang={lang}>
+<Layout title={`${title} - ${SITE.title}`} activePage={"posts"} lang={locale}>
   <div class="prose prose-lg dark:prose-invert m-auto">
-    <h1>{title} <ToggleLang /></h1>
+    <h1>{title} <ToggleLang lang={locale} /></h1>
 
     <!-- tag list -->
     <span class="inline-block whitespace-nowrap mr-1.5">
       <span class="icon-[uil--tag-alt] -mr-0.5 text-sm text-c-light"></span>
-      <a href={allURL} class="-mr-0.5 text-c-light!">all</a>
+      <a href={allURL} class="-mr-0.5 text-c-light!">{t("blog.allTags")}</a>
       <sup>{numPostsPerTag["all"]}</sup>
     </span>
 

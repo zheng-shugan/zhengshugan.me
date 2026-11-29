@@ -1,5 +1,6 @@
 ---
-layout: ../layouts/About.astro
+layout: ../../layouts/About.astro
+lang: en
 name: Shugan Zheng
 subname: 郑书淦
 avatar: /img/avatar.PNG
@@ -18,8 +19,6 @@ I'm current still student in Concord University College Fujian Normal University
 |---|---|
 | **Digital Media Technology**, Concord University College Fujian Normal University | 2023-2025 |
 | **Computer network technology**, Fuzhou Polytechnic | 2020-2023 |
-
-
 
 ## Experience
 

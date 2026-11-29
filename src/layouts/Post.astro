@@ -2,6 +2,7 @@
 import { getPostUrlSlug, slugifyTag } from "@utils";
 import type { CollectionEntry } from "astro:content";
 import { SITE, THEME } from "@config";
+import { normalizeLocale, useTranslations } from "@i18n/utils";
 import Layout from "@layouts/Layout.astro";
 import ToggleToc from "@components/ToggleToc.vue";
 import Giscus from "@components/Giscus.vue";
@@ -13,25 +14,27 @@ export interface Props {
 }
 
 const { post, lang } = Astro.props;
+const locale = normalizeLocale(lang);
+const t = useTranslations(locale);
 const { title, author, tags } = post.data;
 
 const { Content } = await post.render();
-const tagURL = `/posts/${lang === "en" ? "" : lang + "/"}tags/`;
+const tagURL = `/posts/${locale === "en" ? "" : locale + "/"}tags/`;
 
 // previous and next post
-const posts = getSortedPosts(await getPosts(lang));
+const posts = getSortedPosts((await getPosts(locale)).filter((p) => p.id !== "index.md"));
 const postIndex = posts.findIndex((p) => p.id === post.id);
-const urlPrefix = lang === "zh" ? "zh/" : "";
+const urlPrefix = locale === "zh" ? "zh/" : "";
 
 const nextPost =
-  postIndex === 0
+  postIndex <= 0
     ? null
     : {
         title: posts[postIndex - 1].data.title,
         path: `/posts/${urlPrefix}${getPostUrlSlug(posts[postIndex - 1])}`
       };
 const prevPost =
-  postIndex === posts.length - 1
+  postIndex < 0 || postIndex === posts.length - 1
     ? null
     : {
         title: posts[postIndex + 1].data.title,
@@ -43,16 +46,21 @@ const editURL = THEME.editLink.pattern.replace(
   /:path/g,
   `/${post.id.replace(/\.md$/, "")}.md`
 );
-const editText = THEME.editLink.text;
+const editText = t("post.editOnGithub");
 ---
 
-<Layout title={`${title} - ${SITE.title}`} author={author} activePage="posts" lang={lang}>
-  <ToggleToc client:only slot="navbar" />
+<Layout
+  title={`${title} - ${SITE.title}`}
+  author={author}
+  activePage="posts"
+  lang={locale}
+>
+  <ToggleToc client:only slot="navbar" lang={locale} />
 
   <div
     class="prose prose-lg dark:prose-invert mx-auto pt-6 pb-16"
     data-pagefind-body={post.id === "index.md" ? undefined : ""}
-    data-language={lang}
+    data-language={locale}
     data-date={getPostDate(post)}
     data-pagefind-meta="language[data-language], date[data-date]"
   >
@@ -60,7 +68,9 @@ const editText = THEME.editLink.text;
 
     <p class="opacity-50 mt-2 mb-8">
       <span data-pagefind-ignore>
-        {formatDate(getPostDate(post))} · {readingTime(post.body).minutes} min
+        {formatDate(getPostDate(post))} · {
+          t("post.readingTime", { minutes: readingTime(post.body).minutes })
+        }
       </span>
       {
         tags?.length && (
@@ -89,7 +99,7 @@ const editText = THEME.editLink.text;
     <div class="grid md:grid-cols-2 pb-3 text-[0.95em]">
       <a
         href={editURL}
-        title="Edit link"
+        title={t("post.editTitle")}
         target="_blank"
         rel="noopener noreferrer"
         class="hover:underline text-c-active"

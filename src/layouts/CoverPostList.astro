@@ -1,5 +1,6 @@
 ---
 import { SITE } from "@config";
+import { normalizeLocale, useTranslations } from "@i18n/utils";
 import Layout from "@layouts/Layout.astro";
 import {
   formatDate,
@@ -15,22 +16,32 @@ import { getPostExcerpt } from "@utils/excerpt";
 
 export interface Props {
   activePage?: "home" | "posts";
+  lang?: string;
 }
 
-const { activePage = "posts" } = Astro.props;
-const posts = await getPosts("zh");
+const { activePage = "posts", lang } = Astro.props;
+const locale = normalizeLocale(lang ?? Astro.currentLocale);
+const t = useTranslations(locale);
+const urlPrefix = locale === "zh" ? "zh/" : "";
+const tagURL = `/posts/${urlPrefix}tags/`;
+
+const posts = (await getPosts(locale)).filter((post) => post.id !== "index.md");
 const sortedPostsByYear = getSortedPostsByYear(posts);
 const { tags, numPostsPerTag } = getTags(posts);
 ---
 
-<Layout title={`博客 - ${SITE.title}`} activePage={activePage} lang="zh">
+<Layout
+  title={`${t("blog.title")} - ${SITE.title}`}
+  activePage={activePage}
+  lang={locale}
+>
   <div class="prose prose-lg dark:prose-invert m-auto">
-    <h1>博客</h1>
+    <h1>{t("blog.title")}</h1>
     <div class="mt-4">
       {
         tags.map((tag) => (
           <span class="inline-block whitespace-nowrap mr-1.5">
-            <a href={`/posts/zh/tags/${slugifyTag(tag)}`} class="text-c-light!">
+            <a href={`${tagURL}${slugifyTag(tag)}`} class="text-c-light!">
               {tag}
             </a>
             <sup>{numPostsPerTag[tag]}</sup>
@@ -48,7 +59,7 @@ const { tags, numPostsPerTag } = getTags(posts);
               const coverUrl = getCoverUrl(post);
               const date = getPostDate(post);
               const excerpt = getPostExcerpt(post.body);
-              const href = `/posts/zh/${getPostUrlSlug(post)}`;
+              const href = `/posts/${urlPrefix}${getPostUrlSlug(post)}`;
               return (
                 <article class="post-preview">
                   <h3 class="post-title">
@@ -73,14 +84,14 @@ const { tags, numPostsPerTag } = getTags(posts);
                   <a
                     class="read-more"
                     href={href}
-                    aria-label={`阅读全文：${post.data.title}`}
+                    aria-label={t("blog.readMoreAria", { title: post.data.title })}
                   >
-                    阅读全文
+                    {t("blog.readMore")}
                   </a>
                   {post.data.tags && post.data.tags.length > 0 && (
-                    <div class="post-tags" aria-label="文章标签">
+                    <div class="post-tags" aria-label={t("blog.tagsAria")}>
                       {post.data.tags.map((tag) => (
-                        <a href={`/posts/zh/tags/${slugifyTag(tag)}`} rel="tag">
+                        <a href={`${tagURL}${slugifyTag(tag)}`} rel="tag">
                           #{tag}
                         </a>
                       ))}
