@@ -2,5 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "buildCommand": "pnpm build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/", "destination": "/zh/", "permanent": false },
+    { "source": "/blog", "destination": "/zh/blog", "permanent": false },
+    { "source": "/about", "destination": "/zh/about", "permanent": false },
+    { "source": "/projects", "destination": "/zh/projects", "permanent": false }
+  ]
 }
