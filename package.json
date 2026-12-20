@@ -1,5 +1,6 @@
 {
   "private": true,
+  "packageManager": "pnpm@12.4.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
@@ -17,6 +18,7 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-toc": "^8.0.1",
+    "sharp": "^0.34.5",
     "unified": "^11.0.5"
   },
   "devDependencies": {
@@ -36,7 +38,6 @@
     "eslint-plugin-astro": "^0.23.0",
     "eslint-plugin-prettier": "^4.2.5",
     "pagefind": "^1.5.2",
-    "pnpm": "^7.33.7",
     "prettier": "^2.8.8",
     "prettier-plugin-astro": "^0.8.1",
     "tailwindcss": "^4.3.5",
@@ -53,7 +54,7 @@
       ]
     }
   },
-   "engines": {
-    "node": "26.x"
+  "engines": {
+     "node": "26.x"
   }
 }
